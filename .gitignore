@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw website captures (exports live in public/projects)
+.screenshots
+Sandaru_Wagachchi_CV.docx

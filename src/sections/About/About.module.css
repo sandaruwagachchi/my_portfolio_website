@@ -1,0 +1,149 @@
+.grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.bio {
+  min-width: 0;
+}
+
+.copy {
+  display: grid;
+  gap: 1.125rem;
+  max-width: 62ch;
+  font-size: var(--fs-md);
+  color: var(--text-2);
+}
+
+.lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ----- Quick facts card ----- */
+.facts {
+  display: grid;
+  gap: 1.5rem;
+  align-self: start;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.factsTitle {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+
+.statValue {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sa, var(--accent-text));
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.row dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row dd.available {
+  color: var(--success);
+}
+
+.stackBlock {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.stackLabel {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.cvRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.statValue {
+  background: linear-gradient(120deg, var(--sa), var(--sa-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+
+  .facts {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

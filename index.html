@@ -2,18 +2,115 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Sandaru.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&family=Rubik:wght@800&display=swap"
-      rel="stylesheet"
+    <title>Sandaru Wagachchi | Software Engineer (Java, Spring Boot, Next.js, React Native)</title>
+    <meta
+      name="description"
+      content="Sandaru Wagachchi is a full-stack Software Engineer in Matara, Sri Lanka, building production SaaS platforms, secure REST APIs and mobile apps with Java, Spring Boot, Next.js, TypeScript and React Native. Open to Associate Software Engineer roles."
     />
-    <title>Sandaru Wagachchi</title>
+    <meta name="author" content="Sandaru Wagachchi" />
+    <meta name="theme-color" content="#070b18" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <link rel="canonical" href="https://sandaru-wagachchi.netlify.app/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Hero photo is the LCP element: fetch it early -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/images/sandaru-1-840.avif"
+      imagesrcset="/images/sandaru-1-480.avif 480w, /images/sandaru-1-840.avif 840w, /images/sandaru-1-1003.avif 1003w"
+      imagesizes="(min-width: 900px) 420px, (min-width: 600px) 280px, 240px"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Sandaru Wagachchi" />
+    <meta property="og:url" content="https://sandaru-wagachchi.netlify.app/" />
+    <meta property="og:title" content="Sandaru Wagachchi | Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack Software Engineer (Java/Spring Boot, Next.js/TypeScript, React Native). Open to Associate Software Engineer roles."
+    />
+    <meta property="og:image" content="https://sandaru-wagachchi.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sandaru Wagachchi, Software Engineer" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sandaru Wagachchi | Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack Software Engineer (Java/Spring Boot, Next.js/TypeScript, React Native). Open to Associate Software Engineer roles."
+    />
+    <meta name="twitter:image" content="https://sandaru-wagachchi.netlify.app/og-image.jpg" />
+
+    <!-- Theme: saved choice, else the OS preference. Runs before paint to avoid a flash. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        } catch (e) {}
+        root.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sandaru Wagachchi",
+        "jobTitle": "Software Engineer",
+        "url": "https://sandaru-wagachchi.netlify.app/",
+        "image": "https://sandaru-wagachchi.netlify.app/images/sandaru-1-840.jpg",
+        "email": "mailto:wagachchisandaru@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Matara",
+          "addressCountry": "LK"
+        },
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "National Institute of Business Management (NIBM)"
+        },
+        "knowsAbout": ["Java", "Spring Boot", "Next.js", "TypeScript", "React Native", "PostgreSQL", "AWS", "Docker"],
+        "sameAs": [
+          "https://github.com/sandaruwagachchi",
+          "https://www.linkedin.com/in/sandaru-wagachchi/"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Hidden form for Netlify build-time form detection -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+    </form>
+
     <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:system-ui,sans-serif">
+        Sandaru Wagachchi, Software Engineer. Please enable JavaScript to view this portfolio, or
+        email wagachchisandaru@gmail.com.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

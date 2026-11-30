@@ -1,0 +1,146 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 860px;
+  list-style: none;
+  padding-left: 3rem;
+}
+
+/* Vertical rail */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 17px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--sa), var(--sa-2) 55%, var(--border) 95%);
+}
+
+.item {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  top: 1.25rem;
+  left: -3rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--sa, var(--accent));
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--sa, var(--accent-text));
+}
+
+.card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.role {
+  font-size: var(--fs-lg);
+}
+
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.25rem;
+  color: var(--text-2);
+}
+
+.company strong {
+  font-weight: 600;
+  color: var(--sa, var(--accent-text));
+}
+
+.dot {
+  color: var(--muted);
+}
+
+.loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.period {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.summary {
+  margin-top: 1rem;
+  color: var(--text-2);
+}
+
+.highlights {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--text-2);
+}
+
+.highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--sa, var(--accent));
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    padding-left: 2.25rem;
+  }
+
+  .timeline::before {
+    left: 13px;
+  }
+
+  .marker {
+    left: -2.25rem;
+    width: 28px;
+    height: 28px;
+  }
+
+  .marker svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dot {
+    display: none;
+  }
+}

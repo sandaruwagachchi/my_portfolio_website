@@ -1,0 +1,371 @@
+.featuredList {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ----- Project card ----- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ----- Browser window mockup ----- */
+.mockup {
+  position: relative;
+  display: block;
+  margin: 1rem 1rem 0;
+  perspective: 1400px;
+}
+
+.browser {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-md);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 32px;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.url {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: 280px;
+  height: 20px;
+  margin-inline: auto;
+  padding-inline: 0.625rem;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.screen {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.7s var(--ease);
+}
+
+.card:hover .browser {
+  transform: rotateX(2deg) translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover .shot {
+  transform: scale(1.035);
+}
+
+/* ----- Card body ----- */
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.metaRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.soloBadge {
+  background: color-mix(in srgb, var(--emerald) 14%, transparent);
+  color: var(--emerald);
+}
+
+.teamBadge {
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  color: var(--cyan);
+}
+
+.title {
+  font-size: var(--fs-xl);
+}
+
+.subtitle {
+  margin-top: -0.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.summary {
+  color: var(--text-2);
+}
+
+.details {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 32px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.details ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  list-style: none;
+}
+
+.details li {
+  position: relative;
+  padding-left: 1.125rem;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.details li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--sa), var(--sa-2));
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* ----- Other projects ----- */
+.otherHeader {
+  margin: clamp(3rem, 6vw, 4rem) 0 1.25rem;
+}
+
+.otherTitle {
+  font-size: var(--fs-lg);
+}
+
+.otherSubtitle {
+  margin-top: 0.25rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.otherGrid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+.otherCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Illustrated header built from the project's stack colours */
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 104px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--art-a) 38%, transparent), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--art-b) 34%, transparent), transparent 60%),
+    var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.artGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+.artTiles {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.artTile {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
+    0 10px 20px -10px rgba(2, 6, 23, 0.6);
+  transform: rotate(calc((var(--i) - 1) * 6deg)) translateY(calc((var(--i) - 1) * -2px));
+  transition: transform 0.5s var(--ease);
+}
+
+.otherCard:hover .artTile {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.otherBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+}
+
+.otherHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.otherName {
+  font-size: var(--fs-base);
+  font-weight: 650;
+}
+
+.otherDate {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.otherSummary {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.otherLink {
+  margin-top: auto;
+}
+
+@media (min-width: 640px) {
+  .otherGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Featured cards: mockup beside content on wide screens */
+@media (min-width: 960px) {
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .featured .mockup {
+    margin: 1.5rem 0 1.5rem 1.5rem;
+  }
+
+  .featured .body {
+    padding: 1.75rem 2rem;
+  }
+
+  .featured:nth-child(even) .mockup {
+    order: 2;
+    margin: 1.5rem 1.5rem 1.5rem 0;
+  }
+
+  .otherGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .browser,
+  .card:hover .shot,
+  .otherCard:hover .artTile {
+    transform: none;
+  }
+}

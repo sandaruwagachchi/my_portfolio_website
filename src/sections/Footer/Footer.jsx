@@ -1,15 +1,48 @@
-import styles from './FooterStyle.module.css';
+import { PORTFOLIO_DATA } from '../../data/portfolio';
+import { ArrowUpIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../../components/Icons';
+import styles from './Footer.module.css';
 
-function Footer() {
+export default function Footer() {
+  const { profile, navLinks } = PORTFOLIO_DATA;
+  const year = new Date().getFullYear();
+
   return (
-    <section id="footer" className={styles.container}>
-      <p>
-        &copy;2024 Sandaru Wagachchi.
-        <br />
-        All Right reserved
-      </p>
-    </section>
+    <footer className={styles.footer}>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.left}>
+          <span className={styles.name}>{profile.name}</span>
+          <span className={styles.copy}>
+            &copy; {year} {profile.name}. All rights reserved.
+          </span>
+        </div>
+
+        <nav className={styles.links} aria-label="Footer">
+          {navLinks.map((link) => (
+            <a key={link.id} href={`#${link.id}`} className={styles.link}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className={styles.right}>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className={styles.icon}>
+            <GitHubIcon size={16} />
+            <span className="visually-hidden">GitHub (opens in new tab)</span>
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={styles.icon}>
+            <LinkedInIcon size={16} />
+            <span className="visually-hidden">LinkedIn (opens in new tab)</span>
+          </a>
+          <a href={`mailto:${profile.email}`} className={styles.icon}>
+            <MailIcon size={16} />
+            <span className="visually-hidden">Email</span>
+          </a>
+          <a href="#hero" className={styles.icon}>
+            <ArrowUpIcon size={16} />
+            <span className="visually-hidden">Back to top</span>
+          </a>
+        </div>
+      </div>
+    </footer>
   );
 }
-
-export default Footer;
